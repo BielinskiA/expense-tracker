@@ -1,0 +1,56 @@
+<section class="card">
+  <h1>My expenses</h1>
+
+  <div class="filters">
+    <label>Category
+      <select [(ngModel)]="filters.category" (ngModelChange)="load()">
+        <option value="">All</option>
+        @for (c of categories(); track c) { <option [value]="c">{{ c }}</option> }
+      </select>
+    </label>
+    <label>Status
+      <select [(ngModel)]="filters.status" (ngModelChange)="load()">
+        <option value="">All</option>
+        @for (s of statuses; track s) { <option [value]="s">{{ s }}</option> }
+      </select>
+    </label>
+    <label>Min € <input type="number" min="0" class="short" [(ngModel)]="filters.minAmount" (ngModelChange)="load()" /></label>
+    <label>Max € <input type="number" min="0" class="short" [(ngModel)]="filters.maxAmount" (ngModelChange)="load()" /></label>
+    <label>From <input type="date" [(ngModel)]="filters.from" (ngModelChange)="load()" /></label>
+    <label>To <input type="date" [(ngModel)]="filters.to" (ngModelChange)="load()" /></label>
+    <label>Sort by
+      <select [(ngModel)]="filters.sort" (ngModelChange)="load()">
+        <option value="-date">Date (newest)</option>
+        <option value="date">Date (oldest)</option>
+        <option value="-amount">Amount (highest)</option>
+        <option value="amount">Amount (lowest)</option>
+        <option value="-createdAt">Recently added</option>
+      </select>
+    </label>
+    <button type="button" class="secondary" (click)="clearFilters()">Clear</button>
+  </div>
+
+  @if (expenses().length === 0) {
+    <p>No expenses found. <a routerLink="/expenses/create">Add one</a></p>
+  } @else {
+    <table>
+      <thead>
+        <tr><th>Date</th><th>Description</th><th>Category</th><th>Status</th><th class="num">Amount</th></tr>
+      </thead>
+      <tbody>
+        @for (e of expenses(); track e._id) {
+          <tr [routerLink]="['/expenses', e._id]" class="clickable">
+            <td>{{ e.date | date: 'dd/MM/yyyy' }}</td>
+            <td>{{ e.description }}</td>
+            <td><span class="tag">{{ e.category }}</span></td>
+            <td><span class="status" [class]="'status ' + e.status">{{ e.status }}</span></td>
+            <td class="num">{{ e.amount | currency: 'EUR' }}</td>
+          </tr>
+        }
+      </tbody>
+      <tfoot>
+        <tr><td colspan="4">Total ({{ expenses().length }} expenses, cancelled not counted)</td><td class="num">{{ total() | currency: 'EUR' }}</td></tr>
+      </tfoot>
+    </table>
+  }
+</section>

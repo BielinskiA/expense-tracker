@@ -1,0 +1,16 @@
+<section class="card narrow">
+  <h1>{{ mode() === 'login' ? 'Log in' : 'Create account' }}</h1>
+
+  <form (ngSubmit)="submit()">
+    <label>Email <input type="email" name="email" [(ngModel)]="email" required /></label>
+    <label>Password <input type="password" name="password" [(ngModel)]="password" required minlength="6" /></label>
+    @if (error()) { <p class="error">{{ error() }}</p> }
+    <button type="submit">{{ mode() === 'login' ? 'Log in' : 'Register' }}</button>
+  </form>
+
+  @if (mode() === 'login') {
+    <p>No account? <a routerLink="/register">Register</a></p>
+  } @else {
+    <p>Already registered? <a routerLink="/login">Log in</a></p>
+  }
+</section>
