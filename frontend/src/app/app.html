@@ -1,0 +1,15 @@
+<header>
+  <strong>💸 Expense Tracker</strong>
+  @if (auth.email()) {
+    <nav>
+      <a routerLink="/expenses" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Expenses</a>
+      <a routerLink="/expenses/create" routerLinkActive="active">New</a>
+      <a routerLink="/expenses/stats" routerLinkActive="active">Stats</a>
+      <a routerLink="/budgets" routerLinkActive="active">Categories</a>
+    </nav>
+    <span class="user">{{ auth.email() }} <button (click)="auth.logout()">Log out</button></span>
+  }
+</header>
+<main>
+  <router-outlet />
+</main>
