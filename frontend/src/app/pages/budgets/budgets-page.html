@@ -1,0 +1,28 @@
+<section class="card medium">
+  <h1>Categories &amp; budgets</h1>
+  <p class="muted">Add or delete your categories and set a monthly limit for each one. The statistics page warns you when you go over it. A category used by an expense cannot be deleted.</p>
+
+  @for (c of categories(); track c._id) {
+    <div class="budget-row">
+      <span class="tag">{{ c.name }}</span>
+      <input type="number" min="0.01" step="0.01" placeholder="No budget" [(ngModel)]="limits[c.name]" />
+      <button (click)="save(c.name)">Save</button>
+      @if (saved()[c.name]) {
+        <button class="danger" (click)="remove(c.name)">Remove</button>
+      } @else {
+        <span></span>
+      }
+      <button class="icon" title="Delete category" (click)="deleteCategory(c.name)">🗑</button>
+    </div>
+  }
+
+  @if (categories().length === 0) { <p class="muted">You have no categories. Add one below.</p> }
+
+  <form class="add-row" (ngSubmit)="addCategory()">
+    <input name="newCategory" [(ngModel)]="newCategory" maxlength="30" placeholder="New category, e.g. gym" />
+    <button type="submit">Add category</button>
+  </form>
+
+  @if (message()) { <p class="success">{{ message() }}</p> }
+  @if (error()) { <p class="error">{{ error() }}</p> }
+</section>

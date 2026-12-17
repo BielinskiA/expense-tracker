@@ -1,0 +1,47 @@
+<section class="card">
+  <h1>Statistics</h1>
+  <label class="inline-label">Month <input type="month" [(ngModel)]="month" (ngModelChange)="load()" /></label>
+
+  @if (stats(); as s) {
+    <div class="tiles">
+      <div class="tile"><span class="muted">Spent</span><strong>{{ s.total | currency: 'EUR' }}</strong></div>
+      @for (st of statuses; track st) {
+        <div class="tile"><span class="muted">{{ st }}</span><strong>{{ s.byStatus[st] }}</strong></div>
+      }
+    </div>
+
+    <h2>By category</h2>
+    @for (c of s.byCategory; track c.category) {
+      <div class="bar-row">
+        <span>{{ c.category }}</span>
+        <div class="bar" [class.over]="c.overBudget"><div [style.width.%]="barWidth(c.total, c.budget)"></div></div>
+        <span class="num">
+          {{ c.total | currency: 'EUR' }}
+          @if (c.budget) { <span class="muted">/ {{ c.budget | currency: 'EUR' }}</span> }
+        </span>
+      </div>
+      @if (c.overBudget) { <p class="error small">⚠ Over budget in {{ c.category }}</p> }
+    } @empty {
+      <p>No expenses in this month.</p>
+    }
+
+    <div class="columns">
+      <div>
+        <h2>Top 5 expenses</h2>
+        <ol>
+          @for (e of s.topExpenses; track e._id) {
+            <li><a [routerLink]="['/expenses', e._id]">{{ e.description }}</a> — {{ e.amount | currency: 'EUR' }}</li>
+          } @empty { <li class="muted">None</li> }
+        </ol>
+      </div>
+      <div>
+        <h2>Recently paid</h2>
+        <ul>
+          @for (e of s.recentlyPaid; track e._id) {
+            <li><a [routerLink]="['/expenses', e._id]">{{ e.description }}</a> — {{ e.updatedAt | date: 'dd/MM HH:mm' }}</li>
+          } @empty { <li class="muted">None</li> }
+        </ul>
+      </div>
+    </div>
+  }
+</section>
